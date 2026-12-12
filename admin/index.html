@@ -5,36 +5,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" href="/favicon.png" sizes="192x192">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Quản trị - Nâng Cẩu Thiên Phú</title>
   <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-  <div class="login" id="login">
-    <form id="login-form">
-      <h1>Quản trị <span>Thiên Phú</span></h1>
-      <p class="muted">Sửa nội dung website, dịch vụ, hình ảnh, tin tức và yêu cầu khách gửi.</p>
-      <label>Tài khoản<input name="user" autocomplete="username" required></label>
-      <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
-      <p class="err" id="login-err"></p>
-      <button class="btn" type="submit">Đăng nhập</button>
-    </form>
-  </div>
-  <div id="app" hidden>
-    <header class="topbar">
-      <p><b>Thiên Phú</b> · quản trị nội dung</p>
-      <div class="actions">
-        <a class="btn ghost" href="../index.html" target="_blank">Xem website</a>
-        <button class="btn" id="save" type="button">Lưu website</button>
-        <button class="btn ghost" id="logout" type="button">Thoát</button>
+  <div id="login" class="sk-login">
+    <div class="sk-login-left">
+      <div class="sk-login-left-inner">
+        <div>
+          <div class="sk-brand-row">
+            <div class="sk-brand-mark"><img src="/images/logo-butpha.png" alt="Bứt Phá Marketing"></div>
+            <div>
+              <div class="sk-brand-name">BỨT PHÁ MARKETING</div>
+              <div class="sk-brand-sub">CMS KHÁCH HÀNG</div>
+            </div>
+          </div>
+          <p class="sk-kicker">Khu vực quản trị hệ thống</p>
+          <h1>Đăng nhập CMS</h1>
+          <p class="sk-lead">Quản lý website Nâng Cẩu Thiên Phú — nội dung, marketing và dịch vụ Bứt Phá.</p>
+          <form id="login-form">
+            <label for="admin-email">Email quản trị</label>
+            <div class="sk-input ico-mail">
+              <input id="admin-email" name="email" type="email" value="butphamarketing@gmail.com" placeholder="butphamarketing@gmail.com" autocomplete="username" required>
+            </div>
+            <label for="admin-password">Mật khẩu</label>
+            <div class="sk-input ico-lock">
+              <input id="admin-password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+              <button type="button" class="sk-eye" id="toggle-pass" aria-label="Hiện mật khẩu"></button>
+            </div>
+            <p class="sk-err" id="login-err"></p>
+            <button class="sk-submit" type="submit">Đăng nhập CMS</button>
+          </form>
+          <ul class="sk-features">
+            <li>Quản lý website &amp; landing page</li>
+            <li>SEO &amp; quảng cáo Google Ads</li>
+            <li>Chăm sóc fanpage &amp; Google Maps</li>
+            <li>Hỗ trợ kỹ thuật tận tâm</li>
+          </ul>
+        </div>
+        <p class="sk-copy">© Bứt Phá Marketing · Nâng Cẩu Thiên Phú</p>
       </div>
-    </header>
-    <div class="layout">
-      <nav class="side" id="side"></nav>
-      <main class="main" id="main"></main>
+      <div class="sk-login-mobile-svc" id="svc-mobile"></div>
+    </div>
+    <aside class="sk-login-right">
+      <div class="sk-login-right-inner">
+        <div class="sk-brand-row light">
+          <img class="sk-logo-glow" src="/images/logo-butpha.png" alt="">
+          <div>
+            <div class="sk-brand-name">BỨT PHÁ MARKETING</div>
+            <div class="sk-brand-sub light">DÀNH CHO KHÁCH HÀNG</div>
+          </div>
+        </div>
+        <h2>QUẢN LÝ MARKETING<br><span>&amp; WEBSITE</span></h2>
+        <p class="sk-hero-lead">Dành riêng cho khách hàng Bứt Phá Marketing — CÔNG TY TNHH GIAO NHẬN VẬN TẢI THIÊN PHÚ.</p>
+        <div class="sk-contacts">
+          <a href="tel:0937417982"><small>Hotline</small><b>093.741.7982</b></a>
+          <a href="https://butphamarketing.com" target="_blank" rel="noopener"><small>Website</small><b>butphamarketing.com</b></a>
+          <a href="mailto:butphamarketing@gmail.com"><small>Email</small><b>butphamarketing@gmail.com</b></a>
+          <a href="https://zalo.me/0937417982" target="_blank" rel="noopener"><small>Zalo</small><b>093.741.7982</b></a>
+        </div>
+        <p class="sk-svc-label">Dịch vụ của chúng tôi</p>
+        <div class="sk-svc-grid" id="svc-desktop"></div>
+        <div class="sk-right-foot">
+          <span>Powered by Bứt Phá Marketing</span>
+          <em>Phiên bản v2</em>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="app" hidden>
+    <div class="sk-shell">
+      <aside class="sk-sidebar" id="sidebar"></aside>
+      <div class="sk-body">
+        <header class="sk-topbar">
+          <button type="button" class="sk-burger" id="burger" aria-label="Mở menu">☰</button>
+          <p><span>CMS</span> / <b id="page-title">Tổng quan</b></p>
+          <div class="sk-top-actions">
+            <button class="sk-save" id="save" type="button">Lưu website</button>
+            <a class="sk-view" href="/" target="_blank" rel="noopener">Xem website</a>
+            <div class="sk-userchip">
+              <i id="user-initial">A</i>
+              <div>
+                <strong id="user-label">admin</strong>
+                <small>Quản trị viên</small>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main class="sk-main" id="main"></main>
+      </div>
+    </div>
+    <div class="sk-drawer" id="drawer" hidden>
+      <div class="sk-drawer-bg" id="drawer-bg"></div>
+      <aside class="sk-sidebar" id="sidebar-m"></aside>
     </div>
   </div>
+
+  <div class="sk-modal" id="modal" hidden>
+    <div class="sk-modal-bg" id="modal-bg"></div>
+    <div class="sk-modal-box" id="modal-box"></div>
+  </div>
+
   <script src="admin.js"></script>
 </body>
 </html>

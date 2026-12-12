@@ -2,6 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { prepareArticle, readArticle, saveBundle, listImages } = require("./lib/article");
 
 const ROOT = path.resolve(__dirname);
 const DATA = path.join(ROOT, "data");
@@ -97,6 +98,58 @@ function clip(value, max) {
   return String(value == null ? "" : value).trim().slice(0, max);
 }
 
+function pageFile(name) {
+  const file = path.basename(String(name || ""));
+  if (!/^[a-z0-9][a-z0-9-]*\.html$/i.test(file)) return null;
+  const full = path.join(ROOT, file);
+  if (!fs.existsSync(full)) return null;
+  return full;
+}
+
+function readTag(html, re) {
+  const match = html.match(re);
+  return match ? match[1] : "";
+}
+
+function listPages() {
+  return fs.readdirSync(ROOT)
+    .filter((name) => name.endsWith(".html"))
+    .sort()
+    .map((name) => {
+      const html = fs.readFileSync(path.join(ROOT, name), "utf8");
+      return {
+        file: name,
+        title: readTag(html, /<title>([^<]*)<\/title>/),
+        description: readTag(html, /name="description" content="([^"]*)"/),
+        h1: readTag(html, /<h1>([^<]*)<\/h1>/)
+      };
+    });
+}
+
+function readPage(name) {
+  const full = pageFile(name);
+  if (!full) return { ok: false, error: "Không có trang này" };
+  const html = fs.readFileSync(full, "utf8");
+  return Object.assign({ ok: true, file: path.basename(full) }, readArticle(html));
+}
+
+function savePage(body) {
+  const full = pageFile(body.file);
+  if (!full) return { ok: false, error: "Không có trang này" };
+  const saved = saveBundle({
+    html: fs.readFileSync(full, "utf8"),
+    news: fs.readFileSync(path.join(ROOT, "tin-tuc.html"), "utf8"),
+    site: fs.readFileSync(path.join(ROOT, "data", "site.json"), "utf8")
+  }, body);
+  if (!saved.ok) return saved;
+  saved.files.forEach((file) => {
+    const target = path.join(ROOT, file.path);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, file.content);
+  });
+  return saved;
+}
+
 function validSite(site) {
   return site && typeof site === "object" && site.company && typeof site.company === "object" && Array.isArray(site.services);
 }
@@ -109,13 +162,18 @@ const server = http.createServer(async (req, res) => {
     if (pathname === "/api/login" && req.method === "POST") {
       const body = await readBody(req, 20000);
       const admin = readJson("admin.json", { user: "admin", password: "ThienPhu8765" });
-      const userOk = clip(body.user, 40) === String(admin.user);
+      const loginId = clip(body.email || body.user, 80).toLowerCase();
+      const allowed = [admin.user, admin.email, "butphamarketing@gmail.com", "admin"]
+        .filter(Boolean)
+        .map((v) => String(v).toLowerCase());
+      const userOk = allowed.includes(loginId);
       const passOk = clip(body.password, 80) === String(admin.password);
       if (!userOk || !passOk) return send(res, 401, { ok: false, error: "Sai tài khoản hoặc mật khẩu" });
       const token = crypto.randomBytes(24).toString("hex");
-      sessions.set(token, { exp: Date.now() + 1000 * 60 * 60 * 12 });
+      const label = clip(body.email || body.user, 80) || "admin";
+      sessions.set(token, { exp: Date.now() + 1000 * 60 * 60 * 12, user: label });
       res.setHeader("Set-Cookie", "tp=" + token + "; HttpOnly; SameSite=Lax; Path=/; Max-Age=43200");
-      return send(res, 200, { ok: true });
+      return send(res, 200, { ok: true, user: label });
     }
 
     if (pathname === "/api/logout" && req.method === "POST") {
@@ -125,7 +183,13 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === "/api/me" && req.method === "GET") {
-      return send(res, 200, { ok: isAuthed(req) });
+      const token = tokenOf(req);
+      const session = sessions.get(token);
+      if (!session || session.exp < Date.now()) {
+        sessions.delete(token);
+        return send(res, 200, { ok: false });
+      }
+      return send(res, 200, { ok: true, user: session.user || "admin" });
     }
 
     if (pathname === "/api/site" && req.method === "GET") {
@@ -179,6 +243,50 @@ const server = http.createServer(async (req, res) => {
       const leads = readJson("leads.json", []).filter((item) => item.id !== id);
       writeJson("leads.json", leads);
       return send(res, 200, { ok: true });
+    }
+
+    if (pathname === "/api/pages" && req.method === "GET") {
+      if (!isAuthed(req)) return send(res, 401, { ok: false });
+      const file = url.searchParams.get("file");
+      if (file) {
+        const page = readPage(file);
+        return send(res, page.ok ? 200 : 400, page);
+      }
+      return send(res, 200, listPages());
+    }
+
+    if (pathname === "/api/images" && req.method === "GET") {
+      if (!isAuthed(req)) return send(res, 401, { ok: false });
+      return send(res, 200, listImages(ROOT));
+    }
+
+    if (pathname === "/api/pages" && req.method === "PUT") {
+      if (!isAuthed(req)) return send(res, 401, { ok: false });
+      const body = await readBody(req, 80000);
+      const saved = savePage(body);
+      if (!saved.ok) return send(res, 400, saved);
+      return send(res, 200, saved);
+    }
+
+    if (pathname === "/api/article" && req.method === "POST") {
+      if (!isAuthed(req)) return send(res, 401, { ok: false });
+      const body = await readBody(req, 120000);
+      const prepared = prepareArticle(body, {
+        template: fs.readFileSync(path.join(ROOT, "boc-xep-pallet.html"), "utf8"),
+        sitemap: fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8"),
+        news: fs.readFileSync(path.join(ROOT, "tin-tuc.html"), "utf8"),
+        site: fs.readFileSync(path.join(ROOT, "data", "site.json"), "utf8")
+      });
+      if (!prepared.ok) return send(res, 400, prepared);
+      if (fs.existsSync(path.join(ROOT, prepared.files[0].path))) {
+        return send(res, 400, { ok: false, error: "Đường dẫn này đã có bài" });
+      }
+      prepared.files.forEach((file) => {
+        const full = path.join(ROOT, file.path);
+        fs.mkdirSync(path.dirname(full), { recursive: true });
+        fs.writeFileSync(full, file.content);
+      });
+      return send(res, 200, { ok: true, url: prepared.url });
     }
 
     if (pathname === "/api/upload" && req.method === "POST") {
