@@ -632,6 +632,13 @@ html.motion .rise.in {
 .article figcaption { color: #666; font-size: 13px; margin: 6px 0 0; text-align: left; }
 .form input:focus, .form textarea:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
 .article p { text-align: justify; }
+.article .lead { font-size: 18px; line-height: 1.7; margin: 0 0 16px; color: #2a2a2a; }
+.article .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 18px; }
+.article .pair figure { margin: 0; background: #f6f4f3; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 22px rgba(0,0,0,.08); }
+.article .pair img { width: auto; max-width: 100%; height: auto; max-height: 460px; object-fit: contain; background: transparent; margin: 0 auto; border-radius: 0; display: block; }
+.article .pair figcaption { margin: 0; padding: 8px 12px 12px; line-height: 1.45; }
+.article .prep { background: #fff; border: 1px solid #f0d4d4; border-radius: 12px; padding: 10px 16px 10px 34px; margin: 8px 0 16px; }
+.article .prep li { margin: 5px 0; }
 .article ul, .article ol { margin: 8px 0 12px 20px; }
 .article img, .article img.wide { width: 100%; max-width: 100%; height: auto; max-height: none; object-fit: contain; border-radius: 12px; margin: 12px 0; }
 .article img.fit { width: min(100%, 480px); max-width: 480px; height: auto; margin: 12px auto; display: block; }
@@ -781,7 +788,7 @@ html.motion .rise.in {
   .book-card > img { height: 220px; min-height: 0; }
   .news-grid { grid-template-columns: 1fr; }
   .article-gallery { grid-template-columns: 1fr 1fr; }
-  .article .shot-row, .article .cases, .article .toc ol, .article .call-yards { grid-template-columns: 1fr; }
+  .article .shot-row, .article .cases, .article .toc ol, .article .call-yards, .article .pair { grid-template-columns: 1fr; }
   .article .shot-row img, .article .hero-shot img { height: auto; max-height: 320px; object-fit: cover; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-services { border-left: 0; padding-left: 0; padding-top: 14px; }
