@@ -252,6 +252,22 @@
   ],
   "photos": [
     {
+      "src": "/images/dich-vu/binh-duong/xe-nang-keo-may-san.jpg",
+      "alt": "Xe nâng kéo máy dài trên sân"
+    },
+    {
+      "src": "/images/dich-vu/binh-duong/xe-nang-keo-may-duong.jpg",
+      "alt": "Xe nâng kéo máy dài trước xưởng"
+    },
+    {
+      "src": "/images/dich-vu/binh-duong/xe-nang-keo-may-can.jpg",
+      "alt": "Xe nâng kéo máy dài, dây điện phía trên lối đi"
+    },
+    {
+      "src": "/images/dich-vu/binh-duong/xe-cau-trong-xuong.jpg",
+      "alt": "Xe cẩu bung chân chống trong nhà xưởng"
+    },
+    {
       "src": "/images/thumb/bai-xe.jpg",
       "alt": "Xe nâng và xe cẩu làm việc tại bãi"
     },
@@ -639,8 +655,8 @@
     },
     {
       "title": "Cho Thuê Xe Cẩu Bình Dương",
-      "excerpt": "Cho thuê xe cẩu Bình Dương để cẩu máy, cẩu hàng kho và phục vụ công trình gần Ngã Tư 550. Gọi Thiên Phú 0908.685.815.",
-      "image": "/images/thumb/xe-cau.jpg",
+      "excerpt": "Cho thuê xe cẩu Bình Dương, xe xét Ngã Tư 550. Cẩu máy, bung chân chống, có người vận hành. Gọi 0908.685.815, Zalo 0908685815.",
+      "image": "/images/dich-vu/binh-duong/xe-cau-trong-xuong.jpg",
       "href": "cho-thue-xe-cau-binh-duong.html",
       "home": false,
       "bullets": []
@@ -727,8 +743,8 @@
     },
     {
       "title": "Cho Thuê Xe Nâng Bình Dương",
-      "excerpt": "Cho thuê xe nâng Bình Dương, xe tập kết tại Ngã Tư 550 Bình Hòa. Gọi Thiên Phú 0908.685.815. Nhắn Zalo 0908685815.",
-      "image": "/images/thumb/xe-nang-xuong.jpg",
+      "excerpt": "Cho thuê xe nâng Bình Dương, xe xét Ngã Tư 550. Có người lái, kéo máy dài và xếp hàng kho. Gọi 0908.685.815, Zalo 0908685815.",
+      "image": "/images/dich-vu/binh-duong/xe-nang-keo-may-san.jpg",
       "href": "cho-thue-xe-nang-binh-duong.html",
       "home": false,
       "bullets": []
